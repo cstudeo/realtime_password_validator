@@ -1,24 +1,47 @@
-# README
+**Password Validation Feature**\
+Overview\
+The Password Validation Feature aims to enhance user experience by
+providing real-time feedback to customers when creating a password after
+providing their email. This README document outlines the project
+requirements, specifications, technology stack, considerations, and
+guidelines for implementing the password validation feature.
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+**Requirements**\
+Functional Requirements
 
-Things you may want to cover:
+-   Allow users to input their email address.
 
-* Ruby version
+-   Provide a form for users to create a password.
 
-* System dependencies
+-   Implement real-time feedback to assist users in creating a secure
+    password.
 
-* Configuration
+    -   Backend validation for password criteria:
 
-* Database creation
+    -   Minimum length of 8 characters.
 
-* Database initialization
+    -   Must contain at least one lowercase letter, one uppercase
+        letter, and one special character or number.
 
-* How to run the test suite
+    -   No repeated consecutive characters.
 
-* Services (job queues, cache servers, search engines, etc.)
+    -   Ensure the password is not the same as the email address.\
 
-* Deployment instructions
+```
+-   Frontend: (HTML, Tailwind, Stimulus)
 
-* ...
+-   **Backend:** (Rails 7) (Ruby 3.2.0)
+
+-   **Packages/Libraries:** (None)\
+
+```
+<!-- -->
+ ### SETUP:
+
+ ```cd password-validator```
+
+ ```bundle install```
+
+ ``` rails db:setup ```
+
+ ``` rails s```

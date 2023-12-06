@@ -1,0 +1,46 @@
+<h1 class="text-lg font-bold text-gray-700 leading-tight text-center mt-12 mb-5">Password Validator</h1>
+<%= form_with(model: User.new, id: 'signUpForm', class: 'p-12 shadow-md rounded-2xl bg-white mx-auto border-solid border-2 border-gray-100 mb-8', data: { controller: 'form' }, method: :post) do |form| %>
+  <!-- start step indicators -->
+    <div class="form-header flex gap-3 mb-4 text-xs text-center">
+        <span class="stepIndicator flex-1 pb-8 relative" data-form-target="stepIndicator">Email Form</span>
+        <span class="stepIndicator flex-1 pb-8 relative" data-form-target="stepIndicator">Password Form</span>
+    </div>
+    <!-- end step indicators -->
+
+    <!-- step one -->
+    <div class="step" data-form-target="step" data-form-step>
+        <p class="text-md text-gray-700 leading-tight text-center mt-8 mb-5">Create your account</p>
+        <div class="mb-6">
+            <%= form.email_field :email, data: { action: 'keyup->form#sendRequest', form_target: 'email' }, placeholder: 'Email Address', class: 'w-full px-4 py-3 rounded-md text-gray-700 font-medium border-solid border-2 border-gray-200' %>
+        </div>
+    </div>
+
+    <!-- step two -->
+    <div class="step" data-form-target="step" data-form-step>
+        <p class="text-md text-gray-700 leading-tight text-center mt-8 mb-5">Your presence on the social network</p>
+        <div id="validationResults">
+            <p>Password Criteria Validation:</p>
+            <ul>
+                <li id="lengthResult" class='text-red-500 '></li>
+                <li id="lowerCaseResult" class='text-red-500'></li>
+                <li id="upperCaseResult" class='text-red-500'></li>
+                <li id="specialCharacterResult" class='text-red-500'></li>
+                <li id="repeativeAlphabets" class='text-red-500'></li>
+                <li id="emailAsPassword" class='text-red-500'></li>
+                <li id="number" class='text-red-500'></li>
+            </ul>
+        </div>
+
+        <div class="mb-6">
+            <%= form.password_field :password, data: { action: 'keyup->form#sendRequest' }, placeholder: 'Password', class: 'w-full px-4 py-3 rounded-md text-gray-700 font-medium border-solid border-2 border-gray-200' %>
+        </div>
+    </div>
+
+    <!-- start previous / next buttons -->
+    <div class="form-footer flex gap-3">
+        <%= button_tag 'Previous', type: 'button', data: { action: 'click->form#previous', form_target: 'prevBtn' }, class: 'flex-1 focus:outline-none border border-gray-300 py-2 px-5 rounded-lg shadow-sm text-center text-gray-700 bg-white hover:bg-gray-100 text-lg', id: 'prev-btn' %>
+        <%= button_tag 'Next', type: 'button', data: { action: 'click->form#next', form_target: 'nextBtn' }, class: 'flex-1 border border-transparent focus:outline-none p-3 rounded-md text-center text-white bg-indigo-600 hover:bg-indigo-700 text-lg', id: 'next-btn' %>
+    </div>
+
+    <!-- end previous / next buttons -->
+<% end %>
